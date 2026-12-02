@@ -68,7 +68,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// rootViewController 为 SDK 提供的根页面。每次调用都应返回独立、尚未属于其他父控制器的导航控制器，
 /// 并以 rootViewController 作为导航栈的根页面；不能返回 nil。
 /// 此回调用于创建列表导航控制器，以及 iOS 14 及以上的详情导航控制器。
-/// 未设置时使用 UINavigationController。
+/// 未设置时使用 UINavigationController。创建后的单双栏导航栈由 SDK 管理。
 @property (nonatomic, copy, nullable) UINavigationController * _Nonnull (^navigationControllerFactory)(UIViewController *rootViewController);
 
 /// 未打开会话时用于详情栏的占位页，必须尚未属于其他父控制器。
@@ -80,10 +80,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// 初始化容器时传入的会话列表控制器。
 @property (nonatomic, strong, readonly) RCConversationListViewController *conversationListViewController;
 
-/// 容器管理的列表导航控制器，在容器视图加载后可用。
-@property (nonatomic, strong, readonly) UINavigationController *listNavigationController;
-
-/// 容器当前管理的会话页面，尚未打开或已通过 closeConversationAnimated: 关闭会话时为 nil。
+/// 容器当前管理的会话页面，尚未打开或已关闭会话页面时为 nil。
 @property (nonatomic, strong, readonly, nullable) RCConversationViewController *currentConversationViewController;
 
 /// 当前是否实际处于列表与会话并排显示的双栏布局，iOS 14 以下始终为 NO。
@@ -102,24 +99,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 呈现已完成业务配置的会话页面，根据当前布局显示在单栏或详情栏中。
 ///
-/// 不调用 conversationViewControllerFactory。若会话类型、目标 ID 和频道 ID 与当前会话一致，
-/// 则复用当前页面，忽略传入的新实例，并返回该会话的根页面。
-/// - Parameter viewController: 要呈现的会话页面；打开新会话时，该页面必须尚未属于其他父控制器。
+/// 不调用 conversationViewControllerFactory。传入当前页面实例时返回该会话的根页面；
+/// 传入不同实例时替换当前会话页面及其后续页面，即使两个实例的会话标识相同。
+/// - Parameter viewController: 要呈现的会话页面；非当前实例必须尚未属于其他父控制器。
 /// - Parameter animated: 是否在支持动画的导航操作中使用过渡动画。
 - (void)presentConversationViewController:(RCConversationViewController *)viewController animated:(BOOL)animated;
-
-/// 关闭当前会话及从该会话继续打开的页面，并结束编辑。
-/// 单栏布局返回列表，双栏布局恢复详情占位页；当前没有会话时仅结束编辑。
-/// - Parameter animated: 是否在支持动画的导航操作中使用过渡动画。
-- (void)closeConversationAnimated:(BOOL)animated;
-
-/// 通知容器会话已被删除，匹配当前会话时关闭会话及其后续页面。
-///
-/// 按会话类型、目标 ID 和频道 ID 匹配；聚合会话条目按会话类型匹配。
-/// SDK 列表删除会话时会自动调用；自行处理删除逻辑时可调用此方法同步页面状态。
-/// 此方法仅同步页面状态，不执行会话数据删除。
-/// - Parameter model: 已删除会话的数据模型。
-- (void)conversationWasDeleted:(RCConversationModel *)model;
 
 /// 查找指定控制器所属的会话容器。
 /// - Parameter viewController: 查找起点，依次检查该控制器自身及其父控制器。

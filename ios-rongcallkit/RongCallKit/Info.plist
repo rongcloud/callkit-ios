@@ -15,7 +15,7 @@
 	<key>CFBundlePackageType</key>
 	<string>FMWK</string>
 	<key>CFBundleShortVersionString</key>
-	<string>5.48.0</string>
+	<string>5.44.4</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleVersion</key>
@@ -23,10 +23,10 @@
 	<key>NSPrincipalClass</key>
 	<string></string>
 	<key>RCVersion</key>
-	<string>5.48.0</string>
+	<string>5.44.4</string>
 	<key>RCCommitId</key>
-	<string>c88f1b2b1</string>
+	<string>ff3a8bf5a</string>
 	<key>RCDate</key>
-	<string>202611061707</string>
+	<string>202612021700</string>
 </dict>
 </plist>

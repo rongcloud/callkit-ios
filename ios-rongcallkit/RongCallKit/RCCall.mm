@@ -41,9 +41,9 @@
     }
 #endif
 
-static NSString *const __RongCallKit__Version = @"5.48.0_opensource";
-static NSString *const __RongCallKit__Commit = @"c88f1b2b1";
-static NSString *const __RongCallKit__Time = @"202611061707";
+static NSString *const __RongCallKit__Version = @"5.44.4_opensource";
+static NSString *const __RongCallKit__Commit = @"ff3a8bf5a";
+static NSString *const __RongCallKit__Time = @"202612021700";
 
 static NSString *RCCallTrimmedNonEmptyString(id obj) {
     if (![obj isKindOfClass:[NSString class]]) {
